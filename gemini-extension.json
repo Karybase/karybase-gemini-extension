@@ -1,0 +1,16 @@
+{
+  "name": "karybase",
+  "version": "0.1.0",
+  "description": "Read-only access to your Karybase ERP organization: inventory and stock levels, suppliers, purchase orders, projects and Pages, and product sales.",
+  "contextFileName": "CONTEXT.md",
+  "mcpServers": {
+    "karybase": {
+      "httpUrl": "https://api.karybase.com/mcp",
+      "timeout": 60000,
+      "oauth": {
+        "enabled": true,
+        "scopes": ["karybase:read", "offline_access"]
+      }
+    }
+  }
+}
