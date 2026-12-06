@@ -1,8 +1,11 @@
 # Karybase
 
 This extension connects you to Karybase ERP through the `karybase` MCP server
-(`https://api.karybase.com/mcp`). The connection is read-only and limited to
-the organization and permissions the user approved during Karybase sign-in.
+(`https://api.karybase.com/mcp`). The connection is limited to the
+organization and permissions the user approved during Karybase sign-in. It
+reads ERP data and can update projects: descriptions, Pages, parents and
+linked work. Writes apply at once; each returns an `undoId` that
+`undo_karybase_change` reverses.
 
 Before answering a Karybase question, read the workflow skill that matches it:
 

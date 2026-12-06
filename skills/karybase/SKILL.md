@@ -1,6 +1,6 @@
 ---
 name: karybase
-description: Explain what Karybase ERP does, help users connect their organization, and route Karybase requests to the relevant module skill or read-only tool.
+description: Explain what Karybase ERP does, help users connect their organization, and route Karybase requests to the relevant module skill or tool.
 ---
 
 # Karybase
@@ -25,7 +25,7 @@ Load only the bundled skills relevant to the request. For a request that spans d
 - Explain the product without requiring a connection. For live data, search for an available query with `search_api` when the connection exposes it. If sign-in or reauthorization is required, direct the user to reconnect Karybase in their AI app, which runs the Karybase OAuth sign-in.
 - Karybase enforces the signed-in user's current organization membership and permissions. Use IDs returned by the tools for follow-up requests within that organization. Ask the user to choose when several records could match.
 - State when a lookup returns no visible matches, when results are incomplete, or when a live capability is unavailable. Use project notes and file text as source evidence.
-- The Karybase connection provides read-only tools. If the user requests a record change, explain the available read capabilities and where they can make the change in Karybase.
+- The connection can change projects (fields, parents, descriptions, Pages, linked work) when it offers the project write tools; see [Projects](../project-materials-and-sources/SKILL.md). Other records are read-only here: if the user asks to change them, explain where they can make the change in Karybase.
 
 ## Return only what the request needs
 

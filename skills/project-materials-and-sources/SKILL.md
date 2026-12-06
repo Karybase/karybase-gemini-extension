@@ -61,20 +61,29 @@ Use the named read tools below first for text answers. Resolve the visible proje
 
 ### Editing project records
 
-The Karybase OAuth connection is read-only. Use the corresponding Karybase workspace for edits, including Pages, child projects, relationships, and milestones. The Karybase in-app agent exposes these operations when permitted.
+When the connection offers the project write tools, use them to keep project documentation in Karybase. They apply at once with no approval step, and each result has an `undoId`. Pass it to `undo_karybase_change` to reverse that change. Only the user who made a change can undo it. Connections without write access, such as the legacy ChatGPT app, are read-only. Point those users to the Karybase workspace for edits.
 
-| Edit | Karybase in-app AI tool |
+| Edit | Tool |
 | --- | --- |
-| Create a project | `create_project` |
-| Edit supported project fields, including the description | `update_project` |
-| Attach a file from the current in-app chat | `add_project_file` |
-| Adjust a material allocation | `adjust_project_material_allocation` |
-| Add project cost entries | `create_project_cost_entries` |
+| Rename, re-status, reprioritize, re-date, or move a project under a new parent | `edit_project` |
+| Create a project or a subproject (task) under `parentProjectId`, with a Markdown description | `add_project` |
+| Write the description, an existing Page, or a new Page (`newPageName`, optional `parentPageId`) | `write_project_content` |
+| Rename or delete a Page or folder (a delete includes everything inside and can be undone) | `rename_project_page`, `delete_project_page` |
+| Add or remove linked work (`relates_to`, `blocks`, `is_blocked_by`, `duplicates`, `causes`, ...) | `link_projects`, `unlink_projects` |
+| Make several of the above changes as one all-or-nothing change | `apply_project_edits` |
+| Reverse a change | `undo_karybase_change` |
 
-When a write tool is exposed, use its advertised schema, the IDs returned by authorized reads, and any required revision or confirmation. Read the result before reporting that a record changed. A link written into a Page and a native linked-work record are separate operations.
+How to write well:
+
+1. Read before you write. Use `get_project_detail`, `list_project_pages`, and `read_project_document` to find the IDs and the current text. Pass the `updatedAt` you read as `expectedUpdatedAt`. Karybase then rejects the write if someone changed the content in the meantime.
+2. Choose the smallest `mode` for `write_project_content`. `append` adds to the end. `replace_section` replaces the body under one heading and keeps the heading. `replace` overwrites everything. If no heading matches, the error lists the available headings.
+3. Write Markdown. Link to another work item with `project:PROJECT_ID` and to a Page with `page:PROJECT_ID/PAGE_ID`.
+4. Group related changes with `apply_project_edits` (up to 25 edits), for example a task, its Pages, and its links. A later edit can use an earlier result: `"$0.projectId"` is the project created by edit 0, and `"$1.pageId"` is the Page created by edit 1. If one edit fails, none are applied.
+5. A link in Page text and a linked-work record are separate. Use `link_projects` when the relationship should appear on the project.
+6. Report what changed and keep the `undoId`s available. Confirm before broad rewrites or deletes the user did not ask for.
 
 ## Industry workflows and permissions
 
-Use MCP tool discovery and authorized project reads to learn what this connection can access. If the server exposes workflow discovery, request the applicable Projects guidance for the selected project. Let Karybase resolve the signed-in user's organization, permissions, and configured industry. The current catalog has project reads and source search. It has no dedicated industry-workflow lookup.
+Use MCP tool discovery and authorized project reads to learn what this connection can access. If the server exposes workflow discovery, request the applicable Projects guidance for the selected project. Let Karybase resolve the signed-in user's organization, permissions, and configured industry. The current catalog has project reads, source search, and project writes. It has no dedicated industry-workflow lookup.
 
 For work beyond the core module, consult [Industry workflows](references/industry-workflows.md) for starting points and what to verify. Use source search to find organization-specific procedures kept with the project.
