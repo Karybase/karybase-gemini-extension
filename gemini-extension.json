@@ -1,6 +1,6 @@
 {
   "name": "karybase",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Read your Karybase ERP organization (inventory, suppliers, purchase orders, sales) and update its projects, Pages and linked work, with undo.",
   "contextFileName": "CONTEXT.md",
   "mcpServers": {

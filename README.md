@@ -3,12 +3,9 @@
 Connects [Gemini CLI](https://github.com/google-gemini/gemini-cli) to your
 [Karybase](https://www.karybase.com) ERP organization through Karybase's remote
 MCP server. Ask about inventory and stock levels, suppliers, purchase orders,
-projects and Pages, and product sales.
-
-It can also keep project documentation in Karybase: update project fields
-and parents, create subprojects, write descriptions and Pages, and link related
-work. Changes apply at once and each returns an undo ID, so any change can be
-reversed.
+projects and Pages, and product sales, and update projects: descriptions,
+Pages, parents and linked work. Every change returns an undo id, and
+`undo_karybase_change` reverses it.
 
 Access is limited to the one organization and the permissions you approve
 when you sign in.
@@ -16,7 +13,7 @@ when you sign in.
 ## Install
 
 ```
-gemini extensions install https://github.com/Karybase/karybase-gemini-extension --auto-update
+gemini extensions install https://github.com/karybase/karybase-gemini-extension --auto-update
 ```
 
 Then start Gemini CLI and sign in:
@@ -26,7 +23,7 @@ Then start Gemini CLI and sign in:
 ```
 
 Your browser opens the Karybase sign-in page. Pick the organization to
-connect and approve read and write access. Sign-in needs a browser on the same machine
+connect and approve access. Sign-in needs a browser on the same machine
 as Gemini CLI (it does not work over a headless SSH session).
 
 Check the connection with `/mcp list`. To sign in again (for example after
@@ -45,6 +42,7 @@ switching organizations), run `/mcp auth karybase` again.
 - "Which items are below their reorder point at the main warehouse?"
 - "What purchase orders are still open for our top supplier?"
 - "List the materials allocated to the Riverside project."
+- "Add a Page to the Riverside project summarizing this week's site visit."
 
 ## Support
 
